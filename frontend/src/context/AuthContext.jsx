@@ -1,27 +1,5 @@
 import { createContext, useContext, useState } from "react";
-import { loginUser } from "../services/authService";
-
-const AuthContext = createContext();
-
-// Mock user database (in real app, this would be your backend)
-const mockUsers = [
-  {
-    id: 1,
-    name: "Admin User",
-    email: "admin@shop.com",
-    password: "admin123",
-    role: "admin",
-    phone: "9999999999",
-  },
-  {
-    id: 2,
-    name: "John Doe",
-    email: "user@shop.com",
-    password: "user123",
-    role: "user",
-    phone: "8888888888",
-  },
-];
+import { loginUser, registerUser } from "../services/authService";
 
 // Mock OTP store (in real app, OTP is sent via backend)
 let otpStore = {};
@@ -44,18 +22,7 @@ export function AuthProvider({ children }) {
 
   // REGISTER: add new user (no duplicate emails)
   const register = (name, email, password, phone) => {
-    const exists = mockUsers.find((u) => u.email === email);
-    if (exists) return { success: false, error: "Email already registered" };
-    const newUser = {
-      id: mockUsers.length + 1,
-      name,
-      email,
-      password,
-      role: "user",
-      phone,
-    };
-    mockUsers.push(newUser);
-    return { success: true };
+    return registerUser(name, email, password, phone);
   };
 
   // SEND OTP: generate a 6-digit OTP and store it (simulate sending via SMS/email)
